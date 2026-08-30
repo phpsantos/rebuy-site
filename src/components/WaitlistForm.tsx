@@ -28,20 +28,12 @@ export default function WaitlistForm({
     }
   };
 
-  const isLight = variant === 'light';
+  const solid = variant === 'light';
 
   if (status === 'done') {
     return (
-      <div
-        className={`flex items-center gap-2 text-sm font-medium ${
-          isLight ? 'text-slate-900' : 'text-white'
-        }`}
-      >
-        <span
-          className={`flex h-6 w-6 items-center justify-center rounded-full ${
-            isLight ? 'bg-slate-900 text-white' : 'bg-emerald-400 text-slate-950'
-          }`}
-        >
+      <div className="flex items-center gap-2 text-sm font-semibold text-white">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-coral text-white">
           <Check className="h-3.5 w-3.5" />
         </span>
         Você está na lista! Avisaremos assim que abrir.
@@ -51,27 +43,23 @@ export default function WaitlistForm({
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md">
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5 max-w-md">
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="seu@email.com"
-          className={`flex-1 px-4 py-3 rounded-xl text-sm outline-none transition ${
-            isLight
-              ? 'bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 focus:border-slate-900'
-              : 'bg-white/5 text-white placeholder:text-slate-500 border border-white/10 focus:border-blue-400 focus:bg-white/10'
+          className={`flex-1 px-4 py-3.5 rounded-full text-sm outline-none transition ${
+            solid
+              ? 'bg-white text-ink placeholder:text-ink/40 focus:ring-2 focus:ring-coral'
+              : 'bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:border-coral focus:bg-white/15'
           }`}
         />
         <button
           type="submit"
           disabled={status === 'loading'}
-          className={`flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition disabled:opacity-60 ${
-            isLight
-              ? 'bg-slate-900 text-white hover:bg-slate-800'
-              : 'bg-blue-500 text-white hover:bg-blue-400'
-          }`}
+          className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-coral text-white hover:bg-coral-deep transition disabled:opacity-60"
         >
           {status === 'loading' ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -83,7 +71,7 @@ export default function WaitlistForm({
           )}
         </button>
       </form>
-      {status === 'error' && <p className="mt-2 text-sm text-red-400">{error}</p>}
+      {status === 'error' && <p className="mt-2 text-sm text-coral">{error}</p>}
     </div>
   );
 }

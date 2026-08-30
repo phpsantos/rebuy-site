@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { getAppUrl } from '@/lib/api';
 
@@ -11,49 +10,38 @@ const LINKS = [
 ];
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-slate-950/80 backdrop-blur-md border-b border-white/10' : 'bg-transparent'
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#topo" className="flex items-center gap-2">
-          <Image src="/logos/rebuy-icon-dark.svg" alt="Rebuy" width={26} height={22} priority />
-          <span className="font-bold text-white">Rebuy</span>
+    <header className="fixed top-4 inset-x-0 z-50 px-4">
+      <nav className="max-w-5xl mx-auto bg-white rounded-full shadow-[0_8px_30px_rgba(15,35,24,0.12)] h-16 flex items-center justify-between px-3 sm:px-5">
+        <a href="#topo" className="flex items-center gap-2 pl-2">
+          <Image src="/logos/rebuy-icon-light.svg" alt="Rebuy" width={22} height={19} priority />
+          <span className="font-display text-xl tracking-tight text-ink leading-none pt-1">
+            rebuy
+          </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-7">
           {LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-slate-300 hover:text-white transition"
+              className="text-sm font-semibold text-ink/70 hover:text-ink transition"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
             href={getAppUrl()}
-            className="text-sm text-slate-300 hover:text-white transition hidden sm:block"
+            className="text-sm font-semibold text-ink/70 hover:text-ink transition hidden sm:block px-3"
           >
             Entrar
           </a>
           <a
             href="#waitlist"
-            className="text-sm font-semibold bg-white text-slate-950 px-4 py-2 rounded-full hover:bg-slate-200 transition"
+            className="text-sm font-bold bg-coral text-white px-5 py-2.5 rounded-full hover:bg-coral-deep transition"
           >
             Entrar na lista
           </a>

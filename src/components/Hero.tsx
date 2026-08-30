@@ -1,46 +1,41 @@
-import { Sparkles } from 'lucide-react';
 import WaitlistForm from './WaitlistForm';
-import ChatMockup from './ChatMockup';
+import PhoneMockup from './PhoneMockup';
 
 export default function Hero() {
   return (
-    <section id="topo" className="relative pt-28 pb-16 px-6 overflow-hidden">
+    <section id="topo" className="relative bg-forest text-white pt-32 pb-20 px-6 overflow-hidden">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[600px] opacity-40"
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(600px circle at 50% 0%, rgba(59,130,246,0.25), transparent 70%)',
+            'radial-gradient(900px circle at 15% 0%, rgba(255,90,54,0.18), transparent 60%)',
         }}
       />
 
-      <div className="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
+      <div className="relative max-w-5xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-300 mb-4">
-            <Sparkles className="h-3.5 w-3.5 text-blue-400" />
-            Lista de espera aberta
-          </div>
+          <p className="eyebrow text-coral mb-4">Lista de espera aberta · vagas por loja</p>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] mb-4">
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] mb-6">
             Faça seus clientes
             <br />
-            <span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
-              voltarem a comprar
-            </span>
+            <span className="text-coral">voltarem a comprar</span>
           </h1>
 
-          <p className="text-base text-slate-400 max-w-lg mb-6 leading-relaxed">
+          <p className="text-base sm:text-lg text-white/70 max-w-md mb-8 leading-relaxed">
             A Rebuy transforma sua base de clientes em recorrência: campanhas
             automáticas de WhatsApp, cupons e um dashboard que mostra quem
             volta — e quem você está perdendo.
           </p>
 
           <WaitlistForm source="hero" />
-          <p className="mt-3 text-xs text-slate-500">
-            Sem cartão de crédito. Avisaremos assim que sua vaga abrir.
+          <p className="mt-3 text-xs text-white/40 font-semibold">
+            SEM CARTÃO DE CRÉDITO · AVISAMOS QUANDO SUA VAGA ABRIR
           </p>
         </div>
 
-        <ChatMockup />
+        <PhoneMockup />
       </div>
     </section>
   );

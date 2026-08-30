@@ -45,56 +45,62 @@ const PLANS = [
 
 export default function Pricing() {
   return (
-    <section id="planos" className="py-16 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="planos" className="py-24 px-6 bg-mint">
+      <div className="max-w-5xl mx-auto">
         <ScrollReveal>
-          <p className="text-sm font-semibold text-blue-400 mb-2">Planos</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight max-w-2xl mb-3">
-            Um plano para cada tamanho de loja
+          <p className="eyebrow text-coral mb-3">Planos</p>
+          <h2 className="font-display text-4xl sm:text-5xl uppercase leading-[0.95] max-w-2xl mb-4">
+            Um plano pra cada tamanho de loja
           </h2>
-          <p className="text-slate-400 max-w-lg mb-10">
+          <p className="text-ink/60 max-w-lg mb-14">
             Todos os planos entram em operação assim que a lista de espera abrir. Preços de lançamento.
           </p>
         </ScrollReveal>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-3 gap-6">
           {PLANS.map(({ icon: Icon, name, price, tagline, highlighted, features }, i) => (
             <ScrollReveal key={name} delay={i * 100}>
               <div
-                className={`h-full flex flex-col p-6 rounded-2xl border transition ${
-                  highlighted
-                    ? 'bg-blue-500/[0.07] border-blue-400/40'
-                    : 'bg-white/[0.03] border-white/10'
+                className={`relative h-full flex flex-col rounded-[2rem] px-7 pt-8 pb-7 transition ${
+                  highlighted ? 'bg-forest text-white' : 'bg-white text-ink'
                 }`}
               >
                 {highlighted && (
-                  <span className="self-start mb-3 text-xs font-semibold bg-blue-500 text-white px-2.5 py-1 rounded-full">
-                    Mais popular
+                  <span className="absolute -top-3 left-7 text-[11px] font-bold bg-coral text-white px-3 py-1 rounded-full">
+                    MAIS ESCOLHIDO
                   </span>
                 )}
-                <div className="h-9 w-9 rounded-xl bg-white/5 flex items-center justify-center mb-3">
-                  <Icon className="h-4 w-4 text-blue-400" />
+                <div
+                  className={`h-11 w-11 rounded-full flex items-center justify-center mb-4 ${
+                    highlighted ? 'bg-white/10' : 'bg-mint'
+                  }`}
+                >
+                  <Icon className="h-5 w-5 text-coral" />
                 </div>
-                <h3 className="text-lg font-semibold text-white">{name}</h3>
-                <p className="text-sm text-slate-400 mb-3">{tagline}</p>
-                <p className="mb-5">
-                  <span className="text-2xl font-extrabold text-white">R${price}</span>
-                  <span className="text-sm text-slate-500">/mês</span>
+                <h3 className="font-display text-2xl uppercase">{name}</h3>
+                <p className={`text-sm mb-4 ${highlighted ? 'text-white/60' : 'text-muted'}`}>
+                  {tagline}
                 </p>
-                <ul className="space-y-2 mb-5 flex-1">
+                <p className="mb-6">
+                  <span className="font-display text-4xl">R${price}</span>
+                  <span className={`text-sm ${highlighted ? 'text-white/50' : 'text-muted'}`}>
+                    /mês
+                  </span>
+                </p>
+                <ul className="space-y-2.5 mb-7 flex-1">
                   {features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-slate-300">
-                      <Check className="h-4 w-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                      {f}
+                    <li key={f} className="flex items-start gap-2 text-sm">
+                      <Check className="h-4 w-4 text-coral flex-shrink-0 mt-0.5" />
+                      <span className={highlighted ? 'text-white/80' : 'text-ink/80'}>{f}</span>
                     </li>
                   ))}
                 </ul>
                 <a
                   href="#waitlist"
-                  className={`text-center text-sm font-semibold py-2.5 rounded-xl transition ${
+                  className={`text-center text-sm font-bold py-3 rounded-full transition ${
                     highlighted
-                      ? 'bg-blue-500 text-white hover:bg-blue-400'
-                      : 'bg-white/10 text-white hover:bg-white/20'
+                      ? 'bg-coral text-white hover:bg-coral-deep'
+                      : 'bg-ink text-white hover:bg-coral'
                   }`}
                 >
                   Entrar na lista

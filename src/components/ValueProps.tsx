@@ -1,54 +1,70 @@
+import Image from 'next/image';
 import { MessageCircle, Filter, Ticket, LineChart } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
-const PROPS = [
+type Capsule =
+  | { type: 'icon'; icon: typeof MessageCircle; label: string }
+  | { type: 'photo'; src: string; alt: string; wide?: boolean };
+
+const CAPSULES: Capsule[] = [
+  { type: 'photo', src: '/photos/florist-1.jpg', alt: 'Dona de floricultura usando o celular' },
+  { type: 'icon', icon: MessageCircle, label: 'WhatsApp automático' },
+  { type: 'photo', src: '/photos/gourmet-owner.jpg', alt: 'Dono de empório atendendo pelo celular' },
   {
-    icon: MessageCircle,
-    title: 'Campanhas automáticas de WhatsApp',
-    description:
-      'Configure uma vez e deixe a Rebuy avisar clientes inativos, aniversariantes e quem comprou há X dias — sem precisar disparar mensagem manualmente.',
+    type: 'photo',
+    src: '/photos/souvenir-owner.jpg',
+    alt: 'Dono de loja sorrindo ao ver o celular',
+    wide: true,
   },
+  { type: 'icon', icon: Filter, label: 'Segmentação inteligente' },
+  { type: 'photo', src: '/photos/clothing-owner.jpg', alt: 'Dona de loja de roupas com tablet' },
+  { type: 'photo', src: '/photos/bakery-owner.jpg', alt: 'Confeiteira conferindo pedido no celular' },
+  { type: 'icon', icon: Ticket, label: 'Cupom rastreável' },
+  { type: 'photo', src: '/photos/salon-owner.jpg', alt: 'Dona de salão de beleza sorrindo' },
   {
-    icon: Filter,
-    title: 'Segmentação por comportamento',
-    description:
-      'Filtre por frequência de compra, ticket médio e última visita. Fale com quem está prestes a sumir, não com toda a sua base de uma vez.',
+    type: 'photo',
+    src: '/photos/bar-owner.jpg',
+    alt: 'Dona de bar comemorando ao telefone',
+    wide: true,
   },
-  {
-    icon: Ticket,
-    title: 'Cupons que rastreiam retorno',
-    description:
-      'Cada cupom enviado é rastreado até a venda. Você sabe exatamente quantos clientes voltaram por causa de cada campanha.',
-  },
-  {
-    icon: LineChart,
-    title: 'Dashboard de recorrência',
-    description:
-      'Taxa de retorno, receita gerada por campanha e quem está prestes a virar cliente inativo — tudo num painel só, sem planilha.',
-  },
+  { type: 'icon', icon: LineChart, label: 'Dashboard de retorno' },
+  { type: 'photo', src: '/photos/candle-maker.jpg', alt: 'Artesã fotografando produtos pro celular' },
 ];
 
 export default function ValueProps() {
   return (
-    <section id="produto" className="py-16 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="produto" className="py-24 px-6 bg-mint">
+      <div className="max-w-5xl mx-auto">
         <ScrollReveal>
-          <p className="text-sm font-semibold text-blue-400 mb-2">Proposta de valor</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight max-w-2xl mb-10">
-            Tudo que você precisa para transformar clientes ocasionais em clientes fiéis
+          <p className="eyebrow text-coral mb-3">O que você ganha</p>
+          <h2 className="font-display text-4xl sm:text-5xl uppercase leading-[0.95] max-w-2xl mb-4">
+            Tudo que sua loja precisa pra fidelizar de verdade
           </h2>
+          <p className="text-ink/60 max-w-lg mb-12 text-base leading-relaxed">
+            Campanhas automáticas, cupons rastreados e um dashboard de
+            recorrência — pensado pro dono de loja, não pro time de marketing.
+          </p>
         </ScrollReveal>
 
-        <div className="grid sm:grid-cols-2 gap-5">
-          {PROPS.map(({ icon: Icon, title, description }, i) => (
-            <ScrollReveal key={title} delay={i * 80}>
-              <div className="h-full p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 hover:bg-white/[0.05] transition">
-                <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4">
-                  <Icon className="h-5 w-5 text-blue-400" />
+        <div className="flex flex-wrap gap-3">
+          {CAPSULES.map((c, i) => (
+            <ScrollReveal key={i} delay={(i % 6) * 60}>
+              {c.type === 'icon' ? (
+                <div className="h-24 w-60 sm:w-64 rounded-full bg-white flex items-center gap-3 pl-3 pr-5">
+                  <div className="h-14 w-14 rounded-full bg-coral/10 flex items-center justify-center flex-shrink-0">
+                    <c.icon className="h-6 w-6 text-coral" />
+                  </div>
+                  <span className="font-semibold text-ink text-[15px] leading-snug">
+                    {c.label}
+                  </span>
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{description}</p>
-              </div>
+              ) : (
+                <div
+                  className={`relative h-24 ${c.wide ? 'w-48' : 'w-24'} rounded-[1.75rem] overflow-hidden`}
+                >
+                  <Image src={c.src} alt={c.alt} fill sizes="200px" className="object-cover" />
+                </div>
+              )}
             </ScrollReveal>
           ))}
         </div>
