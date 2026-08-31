@@ -17,10 +17,10 @@ export default function Footer() {
           <a href={getAppUrl()} className="hover:text-coral transition">
             Já sou cliente
           </a>
-          <a href="/privacidade" className="hover:text-coral transition">
+          <a href="/privacy" className="hover:text-coral transition">
             Privacidade
           </a>
-          <a href="/termos" className="hover:text-coral transition">
+          <a href="/terms" className="hover:text-coral transition">
             Termos de uso
           </a>
           <a href="mailto:contato@rebuydigital.com" className="hover:text-coral transition">

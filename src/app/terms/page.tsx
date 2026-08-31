@@ -35,7 +35,7 @@ export default function TermosPage() {
           Estes termos regulam o uso da plataforma Rebuy — campanhas automáticas de WhatsApp,
           cupons rastreáveis e dashboard de recorrência para lojistas. Ao criar uma conta ou
           usar o serviço, você declara ter lido, entendido e aceitado estes termos e a nossa{' '}
-          <a href="/privacidade" className="text-coral font-semibold hover:underline">
+          <a href="/privacy" className="text-coral font-semibold hover:underline">
             Política de Privacidade
           </a>
           . Se não concordar com algum ponto, não utilize a plataforma.
