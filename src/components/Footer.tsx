@@ -23,6 +23,9 @@ export default function Footer() {
           <a href="/terms" className="hover:text-coral transition">
             Termos de uso
           </a>
+          <a href="/data-deletion" className="hover:text-coral transition">
+            Exclusão de dados
+          </a>
           <a href="mailto:contato@rebuydigital.com" className="hover:text-coral transition">
             contato@rebuydigital.com
           </a>

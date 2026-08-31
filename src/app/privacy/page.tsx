@@ -177,6 +177,14 @@ export default function PrivacidadePage() {
           dessas informações. Solicitações relacionadas à conta do lojista podem ser feitas
           diretamente para a Rebuy pelo contato abaixo.
         </p>
+        <p>
+          Para instruções específicas sobre como pedir a exclusão dos seus dados, veja nossa
+          página de{' '}
+          <a href="/data-deletion" className="text-coral font-semibold hover:underline">
+            Exclusão de dados
+          </a>
+          .
+        </p>
       </LegalSection>
 
       <LegalSection id="cookies" title="11. Cookies">
